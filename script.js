@@ -23,9 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 5. お知らせの絞り込み
     initNewsSystem();
-
-    // 6. お問い合わせフォーム送信（デモ動作）
-    initContactForm();
 });
 
 /**
@@ -296,30 +293,5 @@ function initNewsSystem() {
                 card.style.display = visible ? 'flex' : 'none';
             });
         });
-    });
-}
-
-/**
- * お問い合わせフォーム（デモ動作用）
- */
-function initContactForm() {
-    const form = document.getElementById('contact-form');
-    const successMsg = document.getElementById('form-success-msg');
-
-    if (!form || !successMsg) return;
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        // フェードインで成功メッセージを表示
-        successMsg.classList.remove('hidden');
-        
-        // フォームのリセット
-        form.reset();
-
-        // 3秒後にメッセージをゆっくり隠す（またはそのままでもOKですが、視覚的に残す）
-        setTimeout(() => {
-            successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 100);
     });
 }

@@ -253,37 +253,20 @@ layout: default
                         <div class="section-title-area left-align">
                             <h2 class="section-title"><i data-lucide="message-square"></i> 自治会へのお問い合わせ</h2>
                             <p class="section-subtitle">ご意見、ご要望、集会所利用のご相談など、こちらからお気軽にお寄せください。</p>
-                            <p class="contact-email-direct" style="margin-top: 12px; font-weight: 500; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; color: var(--color-primary-dark);"><i data-lucide="mail"></i> メール窓口：<a href="mailto:kojin.oguradai@gmail.com" style="color: var(--color-primary); text-decoration: underline; font-weight: 700;">kojin.oguradai@gmail.com</a></p>
                         </div>
 
-                        <form class="contact-form" id="contact-form">
-                            <div class="form-group-row">
-                                <div class="form-group">
-                                    <label for="contact-name">お名前 <span class="required">必須</span></label>
-                                    <input type="text" id="contact-name" name="name" required placeholder="例：小倉 太郎">
-                                </div>
-                                <div class="form-group">
-                                    <label for="contact-block">お住まいの組（地区） <span class="optional">任意</span></label>
-                                    <input type="text" id="contact-block" name="block" placeholder="例：3組">
-                                </div>
+                        <div class="download-guide-box">
+                            {%- if site.contact_form_url and site.contact_form_url != "" %}
+                            <h4>お問い合わせフォーム</h4>
+                            <p>フォームは別の画面（Google フォーム）で開きます。</p>
+                            <div class="btn-group">
+                                <a href="{{ site.contact_form_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large"><i data-lucide="pencil-line"></i> お問い合わせフォームを開く</a>
                             </div>
-                            <div class="form-group">
-                                <label for="contact-email">連絡先（メールアドレス） <span class="required">必須</span></label>
-                                <input type="email" id="contact-email" name="email" required placeholder="例：ogura@example.com">
-                            </div>
-                            <div class="form-group">
-                                <label for="contact-phone">連絡先（電話番号） <span class="optional">任意</span></label>
-                                <input type="tel" id="contact-phone" name="phone" placeholder="例：090-0000-0000">
-                            </div>
-                            <div class="form-group">
-                                <label for="contact-message">お問い合わせ内容 <span class="required">必須</span></label>
-                                <textarea id="contact-message" name="message" rows="5" required placeholder="お問い合わせ内容をご記入ください"></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary btn-large btn-block"><i data-lucide="send"></i> 送信する</button>
-                            <div id="form-success-msg" class="form-alert success-alert hidden">
-                                <i data-lucide="check-circle"></i> お問い合わせを送信しました。ありがとうございました。（※デモ送信用のため、実際には送信されません）
-                            </div>
-                        </form>
+                            {%- else %}
+                            <h4>お問い合わせフォームは準備中です</h4>
+                            <p>公開までしばらくお待ちください。</p>
+                            {%- endif %}
+                        </div>
                     </div>
 
                     <!-- SNS Links Sidebar -->
@@ -293,8 +276,9 @@ layout: default
                             <p class="sns-intro">スマートフォンで手軽にお知らせを受け取ったり、地域の様子をご覧いただけます。ぜひフォローや友だち追加をお願いします！</p>
                             
                             <div class="sns-buttons">
+                                {%- if site.sns.line and site.sns.line != "" %}
                                 <!-- LINE Link -->
-                                <a href="https://line.me/R/ti/p/@line-demo-id" target="_blank" rel="noopener noreferrer" class="sns-btn sns-btn-line">
+                                <a href="{{ site.sns.line }}" target="_blank" rel="noopener noreferrer" class="sns-btn sns-btn-line">
                                     <span class="sns-icon-wrap"><i data-lucide="message-circle" class="line-icon-svg"></i></span>
                                     <div class="sns-text">
                                         <span class="sns-action">公式LINE</span>
@@ -302,9 +286,11 @@ layout: default
                                     </div>
                                     <i data-lucide="chevron-right" class="sns-arrow"></i>
                                 </a>
+                                {%- endif %}
 
+                                {%- if site.sns.instagram and site.sns.instagram != "" %}
                                 <!-- Instagram Link -->
-                                <a href="https://www.instagram.com/instagram-demo-id/" target="_blank" rel="noopener noreferrer" class="sns-btn sns-btn-instagram">
+                                <a href="{{ site.sns.instagram }}" target="_blank" rel="noopener noreferrer" class="sns-btn sns-btn-instagram">
                                     <span class="sns-icon-wrap"><i data-lucide="camera"></i></span>
                                     <div class="sns-text">
                                         <span class="sns-action">公式インスタグラム</span>
@@ -312,6 +298,11 @@ layout: default
                                     </div>
                                     <i data-lucide="chevron-right" class="sns-arrow"></i>
                                 </a>
+                                {%- endif %}
+
+                                {%- if site.sns.line == "" and site.sns.instagram == "" %}
+                                <p>公式SNSへのリンクは準備中です。</p>
+                                {%- endif %}
                             </div>
 
                             <div class="sns-footer-note">

@@ -33,6 +33,15 @@ community_calendar:
 # 集会所の予約フォーム（Google フォーム、kojin.oguradai@gmail.com で作成）
 booking_form_url: https://docs.google.com/forms/d/e/1FAIpQLSc8NUI5mLJYTZxoz9EAYgp3VAx1AR0PrcCmIC7ygqYjJMwNlw/viewform
 
+# お問い合わせフォーム（Google フォーム）
+# 空の間は「準備中」と表示される
+contact_form_url: https://forms.gle/84cqn6LxRMigwcndA
+
+# 公式SNSのURL（空のものは表示されない）
+sns:
+  line: https://lin.ee/OyKx06O
+  instagram: https://www.instagram.com/kojin.oguradai/
+
 # お知らせ記事のURLの形（例: /news/2026/05/20/soukai/）
 permalink: /news/:year/:month/:day/:title/
 

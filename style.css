@@ -1226,85 +1226,6 @@ body {
     border: 1px solid var(--color-border);
 }
 
-.contact-form {
-    margin-top: 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.form-group-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-group label {
-    font-weight: 700;
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.form-group label span {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: var(--radius-sm);
-}
-
-.form-group label span.required {
-    background-color: #ffebee;
-    color: #c62828;
-}
-
-.form-group label span.optional {
-    background-color: #eceff1;
-    color: #546e7a;
-}
-
-.form-group input,
-.form-group textarea {
-    font-family: inherit;
-    font-size: 1rem;
-    padding: 12px 16px;
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background-color: var(--color-offwhite);
-    transition: all var(--transition-fast);
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--color-primary);
-    background-color: var(--color-white);
-    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.15);
-}
-
-.form-alert {
-    padding: 16px;
-    border-radius: var(--radius-md);
-    font-size: 0.95rem;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.success-alert {
-    background-color: #e8f5e9;
-    color: #2e7d32;
-    border: 1px solid #c8e6c9;
-}
-
 /* SNS サイドバー */
 .sns-box {
     background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
@@ -1721,11 +1642,6 @@ body {
 
     .step-card {
         padding-top: 30px;
-    }
-
-    .form-group-row {
-        grid-template-columns: 1fr;
-        gap: 16px;
     }
 
     .calendar-tab-btn {
